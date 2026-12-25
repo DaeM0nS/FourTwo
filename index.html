@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#ffc21a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <link rel="apple-touch-icon" href="/FourTwo/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="FourTwo" />
+
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/FourTwo/favicon.svg" />
+  <script>
+    (function () {
+      var params = new URLSearchParams(
+        window.location.search,
+      );
+
+      var path = params.get('p');
+
+      if (!path) {
+        return;
+      }
+
+      var query = params.get('q');
+      var hash = params.get('h');
+
+      var restoredUrl =
+        '/FourTwo' +
+        path +
+        (query ? '?' + query : '') +
+        (hash ? '#' + hash : '');
+
+      window.history.replaceState(
+        null,
+        '',
+        restoredUrl,
+      );
+    })();
+  </script>
+  <title>FourTwo</title>
+  <script type="module" crossorigin src="/FourTwo/assets/index--u3WTxsk.js"></script>
+  <link rel="stylesheet" crossorigin href="/FourTwo/assets/index-B9IIDl51.css">
+<link rel="manifest" href="/FourTwo/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/FourTwo/registerSW.js" defer></script></head>
+
+<body>
+  <div id="root"></div>
+</body>
+
+</html>
