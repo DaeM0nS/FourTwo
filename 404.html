@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Redirection...</title>
+
+  <script>
+    (function () {
+      var base = '/FourTwo/';
+      var path = window.location.pathname;
+      var search = window.location.search;
+      var hash = window.location.hash;
+
+      if (!path.startsWith(base)) {
+        window.location.replace(
+          base + search + hash,
+        );
+        return;
+      }
+
+      var route = path.slice(base.length);
+
+      var redirect =
+        base +
+        '?p=' +
+        encodeURIComponent('/' + route) +
+        '&q=' +
+        encodeURIComponent(search.slice(1)) +
+        '&h=' +
+        encodeURIComponent(hash.slice(1));
+
+      window.location.replace(redirect);
+    })()
+  </script>
+</head>
+
+<body>
+  <p>Chargement...</p>
+</body>
+
+</html>
